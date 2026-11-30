@@ -15,6 +15,7 @@ type FormValue = {
 
 export const SignUpForm = () => {
 	const router = useRouter();
+
 	const {
 		register,
 		handleSubmit,
@@ -25,15 +26,20 @@ export const SignUpForm = () => {
 	});
 
 	const onSubmit: SubmitHandler<FormValue> = async (values) => {
-		const { data } = await authClient.signUp.email({
-			username: values.username,
-			name: values.username,
-			email: values.email,
-			password: values.password,
-			callbackURL: '/dashboard',
-		});
-		console.log(data);
-		router.push('/dashboard');
+		await authClient.signUp.email(
+			{
+				username: values.username,
+				name: values.username,
+				email: values.email,
+				password: values.password,
+				callbackURL: '/dashboard',
+			},
+			{
+				onSuccess: () => {
+					router.push('sign-in');
+				},
+			},
+		);
 	};
 
 	return (
