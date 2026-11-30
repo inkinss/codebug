@@ -17,3 +17,12 @@ export const signUpSchema = z.object({
 });
 
 export type SignUpSchema = z.infer<typeof signUpSchema>;
+
+export const signInSchema = z.object({
+	email: z.email({ message: 'el correo no es válido' }),
+	password: z
+		.string()
+		.min(8, { message: 'la contraseña debe tener 8 caracteres' }),
+});
+
+export type SignInSchema = z.infer<typeof signInSchema>;
