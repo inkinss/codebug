@@ -1,27 +1,54 @@
 'use client';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { type SubmitHandler, useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
-import LoginInputs from '../../_components/AuthInput';
+import { authClient } from '@/lib/auth-client';
+import AuthInput from '../../_components/AuthInput';
+import { signInSchema } from '../../schema';
+
+type FormValue = {
+	email: string;
+	password: string;
+};
 
 export const SignInForm = () => {
-	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-		e.preventDefault();
-		console.log('formulario enviado');
+	const {
+		register,
+		handleSubmit,
+		formState: { errors },
+	} = useForm<FormValue>({
+		defaultValues: { email: '', password: '' },
+		resolver: zodResolver(signInSchema),
+	});
+
+	const onSubmit: SubmitHandler<FormValue> = async (values) => {
+		await authClient.signIn.email({
+			email: values.email,
+			password: values.password,
+			callbackURL: '/dashboard',
+		});
 	};
 
 	return (
 		<form
 			className="flex flex-col gap-4 w-full md:w-2/3 mt-4"
-			onSubmit={handleSubmit}
+			onSubmit={handleSubmit(onSubmit)}
 		>
-			<LoginInputs
-				label="correo electrónico"
-				type="email"
-				placeholder="tu@correo.com"
+			<AuthInput
+				id="email"
+				label="correo electronico"
+				type="text"
+				placeholder="email@gmail.com"
+				error={errors.email?.message}
+				{...register('email')}
 			/>
-			<LoginInputs
+			<AuthInput
+				id="password"
 				label="contraseña"
 				type="password"
-				placeholder="introduce tu contraseña"
+				placeholder="********"
+				error={errors.password?.message}
+				{...register('password')}
 			/>
 			<Button
 				type="submit"
