@@ -1,4 +1,5 @@
 import { FaGithub, FaGoogle } from 'react-icons/fa';
+import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { SignInForm } from './SignInForm';
 import { SocialButton } from './SocialButton';
@@ -6,6 +7,11 @@ import { SocialButton } from './SocialButton';
 export const SignIn = () => {
 	return (
 		<div className="flex flex-col items-center justify-center w-full flex-1">
+			<div className="w-2/3 mb-10 flex justify-end">
+				<Button variant="outline">
+					<a href="/sign-up">crear cuenta</a>
+				</Button>
+			</div>
 			<section className="flex flex-col w-2/3">
 				<span className="text-span text-sm">BIENVENIDO DE NUEVO</span>
 				<h1 className="font-bold text-2xl">Tu mundo Dev te espera</h1>
