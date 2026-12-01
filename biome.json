@@ -17,6 +17,15 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
+			"style": {
+				"useFilenamingConvention": "error"
+			},
+			"a11y": {
+				"noLabelWithoutControl": "off"
+			},
+			"suspicious": {
+				"noArrayIndexKey": "off"
+			},
 			"preset": "recommended",
 			"correctness": {
 				"noUnusedImports": {
