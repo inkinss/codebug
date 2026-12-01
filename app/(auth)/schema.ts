@@ -26,3 +26,21 @@ export const signInSchema = z.object({
 });
 
 export type SignInSchema = z.infer<typeof signInSchema>;
+
+export const forgotPasswordSchema = z.object({
+	email: z.email({ message: 'el correo no es valido' }),
+});
+
+export type ForgotPasswordSchema = z.infer<typeof forgotPasswordSchema>;
+
+export const resetPasswordSchema = z
+	.object({
+		password: z
+			.string()
+			.min(8, { message: 'la contraseña debe tener 8 caracteres' }),
+		confirmPassword: z.string(),
+	})
+	.refine((data) => data.password === data.confirmPassword, {
+		message: 'no coinciden las contraseñas',
+		path: ['confirmPassword'],
+	});
