@@ -11,17 +11,32 @@ export const auth = betterAuth({
 		provider: 'postgresql', // or "mysql", "sqlite", ...etc
 	}),
 	emailAndPassword: {
+		requireEmailVerification: true,
+		resetPasswordTokenExpiresIn: 15 * 60,
 		enabled: true,
+		sendResetPassword: async ({ user, url }) => {
+			await sendEmail({
+				id: 'codebug-reset',
+				to: user.email,
+				subject: 'codebug - Restablecer contraseña',
+				variables: {
+					RESET_URL: url,
+				},
+			});
+		},
 	},
 	emailVerification: {
 		sendOnSignUp: true,
+		expiresIn: 15 * 60,
 		autoSignInAfterVerification: true,
 		sendVerificationEmail: async ({ user, url }) => {
 			await sendEmail({
-				id: 'codebug',
+				id: 'codebug-verify',
 				to: user.email,
 				subject: 'codebug - Verificación de correo electrónico',
-				variables: { VERIFY_URL: url },
+				variables: {
+					RESET_URL: url,
+				},
 			});
 		},
 	},
