@@ -4,7 +4,7 @@ import {
 	SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { AppSidebar } from './_components/layout/app-sidebar';
-import InputSearch from './_components/SearchInput';
+import InputSearch from './_components/search-input';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
 	return (
