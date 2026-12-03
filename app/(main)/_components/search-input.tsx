@@ -8,23 +8,23 @@ import { Input } from '@/components/ui/input';
 import { Kbd, KbdGroup } from '@/components/ui/kbd';
 import { Spinner } from '@/components/ui/spinner';
 
-const items = [
-	'Accordion',
-	'Alert',
-	'Avatar',
-	'Badge',
-	'Button',
-	'Button Group',
-	'Calendar',
-	'Card',
-	'Checkbox',
-	'Combobox',
-	'Dialog',
-	'Input',
-	'Select',
-	'Tabs',
-	'Tooltip',
-];
+// const items = [
+// 	'Accordion',
+// 	'Alert',
+// 	'Avatar',
+// 	'Badge',
+// 	'Button',
+// 	'Button Group',
+// 	'Calendar',
+// 	'Card',
+// 	'Checkbox',
+// 	'Combobox',
+// 	'Dialog',
+// 	'Input',
+// 	'Select',
+// 	'Tabs',
+// 	'Tooltip',
+// ];
 
 const SearchInput = () => {
 	const [query, setQuery] = useState('');
@@ -60,9 +60,9 @@ const SearchInput = () => {
 		return () => clearTimeout(timeout);
 	}, [query]);
 
-	const results = items.filter((item) =>
-		item.toLowerCase().includes(query.trim().toLowerCase()),
-	);
+	// const results = items.filter((item) =>
+	// 	item.toLowerCase().includes(query.trim().toLowerCase()),
+	// );
 
 	const handleClear = () => {
 		setQuery('');
