@@ -1,5 +1,6 @@
 'use client';
 
+import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -10,6 +11,7 @@ import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
+	useSidebar,
 } from '@/components/ui/sidebar';
 import { mainNav } from './nav-items';
 
@@ -20,14 +22,25 @@ const isActive = (pathname: string, href: string, exact?: boolean) =>
 
 export const NavMain = () => {
 	const pathname = usePathname();
+	const { open } = useSidebar();
 
 	return (
 		<>
 			<SidebarGroup>
 				<SidebarGroupLabel>Tu Espacio</SidebarGroupLabel>
-				<Button className="my-2 hover:bg-white hover:text-black">
-					<Link href="/dashboard/posts/new">Redactar</Link>
-				</Button>
+				{open ? (
+					<Button className="my-2 hover:bg-white hover:text-black">
+						<Link href="/dashboard/posts/new">Redactar</Link>
+					</Button>
+				) : (
+					<SidebarMenuButton
+						className="bg-white text-background"
+						tooltip="redactar"
+						render={<Link href="/dashboard/posts/new" />}
+					>
+						<Plus />
+					</SidebarMenuButton>
+				)}
 			</SidebarGroup>
 			<SidebarGroup>
 				<SidebarGroupLabel className="text-white/60">
