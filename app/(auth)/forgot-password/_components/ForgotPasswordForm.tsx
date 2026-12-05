@@ -1,5 +1,6 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
+import Link from 'next/link';
 import { useState } from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
@@ -78,12 +79,12 @@ export const ForgotPasswordForm = () => {
 			>
 				{isSubmitting ? 'enviando...' : 'enviar enlace'}
 			</Button>
-			<a
+			<Link
 				href="/sign-in"
 				className="text-sm text-span text-center hover:underline"
 			>
 				volver a iniciar sesión
-			</a>
+			</Link>
 		</form>
 	);
 };

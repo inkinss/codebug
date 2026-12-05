@@ -1,5 +1,6 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
@@ -77,12 +78,12 @@ export const SignUpForm = () => {
 			>
 				crear cuenta
 			</Button>
-			<a
+			<Link
 				href="/sign-in"
 				className="text-sm text-span text-center hover:underline"
 			>
 				¿ya tienes una cuenta?
-			</a>
+			</Link>
 		</form>
 	);
 };
