@@ -14,7 +14,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 				<header className="flex items-center gap-2 px-4 pt-4 md:hidden">
 					<SidebarTrigger />
 				</header>
-				<main className="px-4 pt-5 md:pl-8">
+				<main className="px-4 h-screen pt-5 md:pl-8 bg-contentSidebar">
 					<InputSearch />
 					<section className="mt-5">{children}</section>
 				</main>
