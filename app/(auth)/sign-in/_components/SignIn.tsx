@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FaGithub, FaGoogle } from 'react-icons/fa';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -9,7 +10,7 @@ export const SignIn = () => {
 		<div className="flex flex-col items-center justify-center w-full flex-1">
 			<div className="w-2/3 mb-10 flex justify-end">
 				<Button variant="outline">
-					<a href="/sign-up">crear cuenta</a>
+					<Link href="/sign-up">crear cuenta</Link>
 				</Button>
 			</div>
 			<section className="flex flex-col w-2/3">

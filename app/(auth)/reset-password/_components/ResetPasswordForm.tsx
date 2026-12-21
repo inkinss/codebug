@@ -1,5 +1,6 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
@@ -32,9 +33,9 @@ export const ResetPasswordForm = () => {
 		return (
 			<p className="text-sm text-red-500">
 				el enlace no es válido o ya venció.{' '}
-				<a href="/forgot-password" className="underline">
+				<Link href="/forgot-password" className="underline">
 					solicita uno nuevo
-				</a>
+				</Link>
 			</p>
 		);
 	}

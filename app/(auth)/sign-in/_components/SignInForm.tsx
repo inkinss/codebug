@@ -1,5 +1,6 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
+import Link from 'next/link';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { authClient } from '@/lib/auth-client';
@@ -56,12 +57,12 @@ export const SignInForm = () => {
 			>
 				iniciar sesión
 			</Button>
-			<a
+			<Link
 				href="/forgot-password"
 				className="text-sm text-span text-center hover:underline"
 			>
 				¿olvidaste tu contraseña?
-			</a>
+			</Link>
 		</form>
 	);
 };
