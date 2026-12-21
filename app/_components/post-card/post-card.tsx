@@ -27,7 +27,7 @@ const compactNumber = new Intl.NumberFormat('en-US', {
 
 const PostCard = (props: PostCardProps) => {
 	return (
-		<div className="flex flex-col w-1/2 bg-cardPost1">
+		<div className="flex flex-col w-full md:w-1/2 bg-cardPost1">
 			<HeaderCard url={props.url} />
 			<BodyCard excerpt={props.excerpt} tags={props.tags} title={props.title} />
 			<FooterCard
