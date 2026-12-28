@@ -1,15 +1,21 @@
 'use client';
 
 import { ChevronDown } from 'lucide-react';
-import { categories } from '../_const/categories';
+import type { CategoryWithTags } from '@/lib/db/categories';
 
 type CategorySelectProps = {
+	categories: CategoryWithTags[];
 	value: string;
 	onChange: (categoryId: string) => void;
 	error?: string;
 };
 
-const CategorySelect = ({ value, onChange, error }: CategorySelectProps) => {
+const CategorySelect = ({
+	categories,
+	value,
+	onChange,
+	error,
+}: CategorySelectProps) => {
 	return (
 		<div className="flex w-full flex-col gap-2 md:w-1/2">
 			<label
