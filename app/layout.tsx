@@ -38,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 				'h-full',
 				'dark',
 				'antialiased',
+				'no-scrollbar',
 				geistSans.variable,
 				geistMono.variable,
 				'font-sans',

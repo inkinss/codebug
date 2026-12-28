@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -122,11 +123,32 @@
 		@apply border-border outline-ring/50;
 	}
 	body {
-		@apply bg-background text-foreground;
+		@apply bg-contentSidebar text-foreground;
 	}
 	html {
 		@apply font-sans;
 	}
+}
+
+/* MDXEditor: mismos colores y tipografía que el input del título */
+html .mdxeditor {
+	--basePageBg: transparent;
+	--baseSolid: rgb(166, 161, 178);
+	--baseText: #ffffff;
+	--baseTextContrast: #ffffff;
+	--accentText: rgb(188, 162, 255);
+}
+
+html .mdxeditor [contenteditable="true"] {
+	color: #ffffff;
+	padding: 1rem 0;
+	font-family: var(--font-sans);
+	font-size: 1rem;
+	line-height: 1.75rem;
+}
+
+html .mdxeditor [contenteditable="true"] a {
+	color: rgb(188, 162, 255);
 }
 
 @theme {
