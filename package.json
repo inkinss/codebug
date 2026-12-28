@@ -36,7 +36,9 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.7",
+		"@mdxeditor/editor": "^5.0.7",
 		"@tailwindcss/turbopack": "4.3.3",
+		"@tailwindcss/typography": "^0.5.20",
 		"@types/node": "^20",
 		"@types/pg": "^8.23.1",
 		"@types/react": "^19",
