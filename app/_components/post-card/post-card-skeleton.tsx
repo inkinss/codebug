@@ -6,7 +6,7 @@ import 'react-loading-skeleton/dist/skeleton.css';
 export function PostCardSkeleton() {
 	return (
 		<SkeletonTheme baseColor="#2a2a2a" highlightColor="#3a3a3a">
-			<div className="flex flex-col w-full  md:w-1/2 bg-cardPost1">
+			<div className="flex flex-col w-full  md:w-[48%] bg-cardPost1">
 				{/* Header */}
 				<header className="border flex justify-between items-center py-2 px-4">
 					<Skeleton width={220} height={16} />
@@ -14,10 +14,10 @@ export function PostCardSkeleton() {
 				</header>
 
 				{/* Body */}
-				<section className="relative flex flex-col px-4 py-4 border-l border-r border-b">
+				<section className="relative flex flex-col px-1 py-1 border-l border-r border-b">
 					<div className="bg-[rgb(155,178,255)]/30 absolute h-1 w-2/3 top-0 left-0" />
 					<div className="mb-1">
-						<Skeleton height={22} width="70%" borderRadius={0} />
+						<Skeleton height={20} width="70%" borderRadius={0} />
 					</div>
 					<Skeleton count={2} height={14} borderRadius={0} />
 					<div className="mt-3 gap-4 flex">

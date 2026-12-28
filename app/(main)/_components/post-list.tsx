@@ -13,7 +13,7 @@ export async function PostList() {
 	}
 
 	return (
-		<div className="flex flex-col md:flex-row gap-6 mt-10">
+		<div className="flex flex-col md:flex-row w-full flex-wrap gap-5 mt-10">
 			{posts.map((post) => (
 				<PostCard
 					key={post.id}
