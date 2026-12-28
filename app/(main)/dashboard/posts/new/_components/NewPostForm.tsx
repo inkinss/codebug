@@ -1,9 +1,9 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { categories, MAX_TAGS_PER_POST } from '../_const/categories';
+import { useState } from 'react';
+import type { CategoryWithTags } from '@/lib/db/categories';
 import CategorySelect from './CategorySelect';
-import CategoryTags from './CategoryTags';
+import CategoryTags, { MAX_TAGS_PER_POST } from './CategoryTags';
 import MarkdownEditor from './MarkdownEditor';
 import PostTitleInput from './PostTitleInput';
 import PublishActions from './PublishActions';
@@ -16,7 +16,11 @@ type FormErrors = {
 
 const DRAFT_STORAGE_KEY = 'codebug:post-draft';
 
-const NewPostForm = () => {
+type NewPostFormProps = {
+	categories: CategoryWithTags[];
+};
+
+const NewPostForm = ({ categories }: NewPostFormProps) => {
 	const [title, setTitle] = useState('');
 	const [categoryId, setCategoryId] = useState('');
 	const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
@@ -24,10 +28,7 @@ const NewPostForm = () => {
 	const [errors, setErrors] = useState<FormErrors>({});
 	const [status, setStatus] = useState<string | null>(null);
 
-	const category = useMemo(
-		() => categories.find((item) => item.id === categoryId),
-		[categoryId],
-	);
+	const category = categories.find((item) => item.id === categoryId);
 
 	const handleCategoryChange = (id: string) => {
 		setCategoryId(id);
@@ -103,12 +104,14 @@ const NewPostForm = () => {
 
 			<div className="flex flex-col gap-6 md:flex-row">
 				<CategorySelect
+					categories={categories}
 					value={categoryId}
 					onChange={handleCategoryChange}
 					error={errors.category}
 				/>
 				<CategoryTags
 					tags={category?.tags ?? []}
+					hasCategory={Boolean(categoryId)}
 					selectedTagIds={selectedTagIds}
 					onToggle={handleToggleTag}
 				/>
