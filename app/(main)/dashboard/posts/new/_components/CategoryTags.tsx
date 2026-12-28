@@ -56,7 +56,7 @@ const CategoryTags = ({
 				</PopoverTrigger>
 				<PopoverContent
 					align="start"
-					className="w-(anchor-width) border border-input bg-popoverbackground p-0 text-white"
+					className="w-[var(--anchor-width)] border border-input bg-popoverbackground p-0 text-white"
 				>
 					<div className="no-scrollbar flex max-h-60 flex-col overflow-y-auto p-1">
 						{tags.map((tag) => {
