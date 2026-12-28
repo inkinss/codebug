@@ -7,16 +7,20 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from '@/components/ui/popover';
-import { MAX_TAGS_PER_POST, type PostTag } from '../_const/categories';
+import type { CategoryTag } from '@/lib/db/categories';
+
+export const MAX_TAGS_PER_POST = 3;
 
 type CategoryTagsProps = {
-	tags: PostTag[];
+	tags: CategoryTag[];
+	hasCategory: boolean;
 	selectedTagIds: string[];
 	onToggle: (tagId: string) => void;
 };
 
 const CategoryTags = ({
 	tags,
+	hasCategory,
 	selectedTagIds,
 	onToggle,
 }: CategoryTagsProps) => {
@@ -42,7 +46,9 @@ const CategoryTags = ({
 						{selectedTags.length === 0 ? (
 							<span className="text-light/70">
 								{tags.length === 0
-									? 'Selecciona una categoría'
+									? hasCategory
+										? 'Sin etiquetas para esta categoría'
+										: 'Selecciona una categoría'
 									: 'Selecciona hasta 3 etiquetas'}
 							</span>
 						) : (
