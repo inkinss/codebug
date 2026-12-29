@@ -5,6 +5,7 @@ import {
 	Noto_Sans,
 	Playfair_Display,
 } from 'next/font/google';
+import { Toaster } from '@/components/ui/toast';
 import './globals.css';
 import { cn } from '@/lib/utils';
 
@@ -46,7 +47,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 				playfairDisplayHeading.variable,
 			)}
 		>
-			<body className="min-h-full flex flex-col text-white">{children}</body>
+			<body className="min-h-full flex flex-col text-white">
+				<Toaster />
+				{children}
+			</body>
 		</html>
 	);
 }
