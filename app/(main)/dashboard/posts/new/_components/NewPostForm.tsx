@@ -1,7 +1,10 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { notifyPostPublished } from '@/components/ui/toast';
 import type { CategoryWithTags } from '@/lib/db/categories';
+import { savePost } from '../actions';
 import CategorySelect from './CategorySelect';
 import CategoryTags, { MAX_TAGS_PER_POST } from './CategoryTags';
 import MarkdownEditor from './MarkdownEditor';
@@ -14,19 +17,20 @@ type FormErrors = {
 	content?: string;
 };
 
-const DRAFT_STORAGE_KEY = 'codebug:post-draft';
-
 type NewPostFormProps = {
 	categories: CategoryWithTags[];
 };
 
 const NewPostForm = ({ categories }: NewPostFormProps) => {
+	const router = useRouter();
 	const [title, setTitle] = useState('');
 	const [categoryId, setCategoryId] = useState('');
 	const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
 	const [markdown, setMarkdown] = useState('');
 	const [errors, setErrors] = useState<FormErrors>({});
 	const [status, setStatus] = useState<string | null>(null);
+	const [isPending, setIsPending] = useState(false);
+	const [draftPostId, setDraftPostId] = useState<string | null>(null);
 
 	const category = categories.find((item) => item.id === categoryId);
 
@@ -57,31 +61,67 @@ const NewPostForm = ({ categories }: NewPostFormProps) => {
 		return Object.keys(nextErrors).length === 0;
 	};
 
-	const handleSaveDraft = () => {
+	const handleSaveDraft = async () => {
 		if (!validate(false)) {
 			setStatus(null);
 			return;
 		}
-		localStorage.setItem(
-			DRAFT_STORAGE_KEY,
-			JSON.stringify({
+
+		setIsPending(true);
+		try {
+			const result = await savePost({
+				postId: draftPostId ?? undefined,
 				title: title.trim(),
-				categoryId,
+				sectionId: categoryId,
 				tagIds: selectedTagIds,
-				markdown,
+				content: markdown,
 				status: 'DRAFT',
-			}),
-		);
-		setStatus('Borrador guardado en este navegador');
+			});
+
+			if (!result.ok) {
+				setStatus(result.error);
+				return;
+			}
+
+			setDraftPostId(result.postId);
+			setStatus('Borrador guardado');
+		} catch {
+			setStatus('No se pudo guardar el borrador, inténtalo de nuevo');
+		} finally {
+			setIsPending(false);
+		}
 	};
 
-	const handlePublish = () => {
+	const handlePublish = async () => {
 		if (!validate(true)) {
 			setStatus(null);
 			return;
 		}
-		// TODO: enviar el artículo a la API de publicación cuando esté disponible.
-		setStatus('Artículo listo para publicar');
+
+		const publishedTitle = title.trim();
+		setIsPending(true);
+		try {
+			const result = await savePost({
+				postId: draftPostId ?? undefined,
+				title: publishedTitle,
+				sectionId: categoryId,
+				tagIds: selectedTagIds,
+				content: markdown,
+				status: 'PUBLISHED',
+			});
+
+			if (!result.ok) {
+				setStatus(result.error);
+				return;
+			}
+
+			notifyPostPublished(publishedTitle);
+			router.push('/dashboard');
+		} catch {
+			setStatus('No se pudo publicar el artículo, inténtalo de nuevo');
+		} finally {
+			setIsPending(false);
+		}
 	};
 
 	return (
@@ -135,7 +175,11 @@ const NewPostForm = ({ categories }: NewPostFormProps) => {
 				</p>
 			)}
 
-			<PublishActions onPublish={handlePublish} onSaveDraft={handleSaveDraft} />
+			<PublishActions
+				onPublish={handlePublish}
+				onSaveDraft={handleSaveDraft}
+				isPending={isPending}
+			/>
 		</form>
 	);
 };

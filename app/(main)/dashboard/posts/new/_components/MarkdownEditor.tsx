@@ -26,7 +26,7 @@ const MarkdownEditor = ({
 				markdown={markdown}
 				onChange={(value) => onChange(value)}
 				placeholder="Empieza a escribir en Markdown..."
-				className="border border-transparent border-b-input focus-within:border-b-span **:text-white/80!"
+				className="border-none! **:text-white/80!"
 				contentEditableClassName="text-black min-h-[220px] max-w-none outline-none [&_blockquote]:border-l-2 [&_blockquote]:border-white/20 [&_blockquote]:pl-4 [&_code]:font-mono [&_h1]:font-heading [&_h1]:text-3xl [&_h1]:font-bold [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:font-heading [&_h3]:text-xl [&_h3]:font-bold [&_pre]:bg-button/30 [&_pre]:p-4"
 			/>
 		</div>
