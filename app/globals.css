@@ -151,6 +151,139 @@ html .mdxeditor [contenteditable="true"] a {
 	color: rgb(188, 162, 255);
 }
 
+/* Visor de artículos en modo lectura (readOnly): el contenteditable
+   se renderiza como "false" y los estilos propios de MDXEditor pisan
+   las utilidades de Tailwind, así que la tipografía se define aquí. */
+.article-markdown .mdxeditor [contenteditable] {
+	padding: 0;
+	color: rgba(255, 255, 255, 0.82);
+	font-size: 0.95rem;
+	line-height: 1.8;
+}
+
+.article-markdown .mdxeditor [contenteditable] > :first-child {
+	margin-top: 0;
+}
+
+.article-markdown .mdxeditor [contenteditable] > :last-child {
+	margin-bottom: 0;
+}
+
+.article-markdown .mdxeditor p {
+	margin: 0 0 1.15rem;
+}
+
+.article-markdown .mdxeditor h1,
+.article-markdown .mdxeditor h2,
+.article-markdown .mdxeditor h3,
+.article-markdown .mdxeditor h4 {
+	font-family: var(--font-heading), ui-serif, Georgia, serif;
+	font-weight: 700;
+	line-height: 1.2;
+	color: #ffffff;
+}
+
+.article-markdown .mdxeditor h1 {
+	margin: 2.2rem 0 1rem;
+	font-size: 1.9rem;
+}
+
+.article-markdown .mdxeditor h2 {
+	margin: 2rem 0 0.85rem;
+	font-size: 1.5rem;
+}
+
+.article-markdown .mdxeditor h3 {
+	margin: 1.6rem 0 0.7rem;
+	font-size: 1.25rem;
+}
+
+.article-markdown .mdxeditor h4 {
+	margin: 1.4rem 0 0.6rem;
+	font-size: 1.05rem;
+}
+
+.article-markdown .mdxeditor ul,
+.article-markdown .mdxeditor ol {
+	margin: 0 0 1.15rem;
+	padding-left: 1.5rem;
+}
+
+.article-markdown .mdxeditor ul {
+	list-style: disc;
+}
+
+.article-markdown .mdxeditor ol {
+	list-style: decimal;
+}
+
+.article-markdown .mdxeditor li {
+	margin: 0.35rem 0;
+}
+
+.article-markdown .mdxeditor li::marker {
+	color: rgb(166, 161, 178);
+}
+
+.article-markdown .mdxeditor blockquote {
+	margin: 0 0 1.15rem;
+	padding-left: 1rem;
+	border-left: 2px solid rgba(188, 162, 255, 0.5);
+	color: rgba(255, 255, 255, 0.7);
+}
+
+.article-markdown .mdxeditor [contenteditable] a {
+	color: rgb(188, 162, 255);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.article-markdown .mdxeditor [contenteditable] a:hover {
+	color: rgba(188, 162, 255, 0.8);
+}
+
+.article-markdown .mdxeditor strong {
+	font-weight: 600;
+	color: #ffffff;
+}
+
+.article-markdown .mdxeditor code {
+	padding: 0.15em 0.4em;
+	border-radius: 0.3rem;
+	background: rgba(255, 255, 255, 0.1);
+	font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+	font-size: 0.85em;
+	color: rgb(188, 162, 255);
+}
+
+.article-markdown .mdxeditor pre {
+	margin: 0 0 1.15rem;
+	padding: 1rem 1.1rem;
+	overflow-x: auto;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 0.6rem;
+	background: rgba(64, 57, 67, 0.3);
+}
+
+.article-markdown .mdxeditor pre code {
+	padding: 0;
+	background: transparent;
+	color: rgba(255, 255, 255, 0.85);
+	font-size: 0.85rem;
+}
+
+.article-markdown .mdxeditor hr {
+	margin: 2rem 0;
+	border: 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.article-markdown .mdxeditor img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 0.75rem;
+}
+
 @theme {
 	--color-button: rgb(64, 57, 67);
 	--color-span: rgb(188, 162, 255);
@@ -162,4 +295,22 @@ html .mdxeditor [contenteditable="true"] a {
 	--color-textCard: rgb(146, 152, 167);
 	--color-contentSidebar: rgb(7, 8, 11);
 	--color-popoverbackground: rgb(17, 18, 25);
+}
+
+::view-transition-old(.fade-page),
+::view-transition-new(.fade-page) {
+	animation-duration: 0.4s;
+	animation-timing-function: ease-in-out;
+}
+
+::view-transition-group(.morph) {
+	animation-duration: 400ms;
+}
+::view-transition-image-pair(.morph) {
+	animation-name: via-blur;
+}
+@keyframes via-blur {
+	30% {
+		filter: blur(3px);
+	}
 }
