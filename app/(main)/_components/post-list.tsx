@@ -19,10 +19,11 @@ export async function PostList() {
 					key={post.id}
 					author={post.author}
 					excerpt={post.excerpt ?? ''}
+					href={`/dashboard/articulos/${post.slug}`}
+					pathLabel={`~/articulos/${post.section.slug}/${post.slug}.md`}
 					readingTimeMinutes={post.readingTimeMinutes}
 					tags={post.tags.map(({ tag }) => ({ id: tag.id, name: tag.name }))}
 					title={post.title}
-					url={`/${post.section.slug}/${post.slug}`}
 					viewCount={post.viewCount}
 				/>
 			))}
